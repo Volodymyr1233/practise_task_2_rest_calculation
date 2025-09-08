@@ -1,0 +1,6 @@
+@RestCalculation_HostAddress = http://localhost:5173
+
+GET {{RestCalculation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
