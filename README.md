@@ -1,8 +1,9 @@
 ## Add numbers
-<img width="1381" height="881" alt="image" src="https://github.com/user-attachments/assets/adde4e3c-fd37-4214-9e6f-58c7d99e0182" />
+<img width="1380" height="820" alt="image" src="https://github.com/user-attachments/assets/fc94f25a-f35e-47af-bfce-d3dd3e98e3ff" />
 
 ## Subtract numbers
-<img width="1385" height="875" alt="image" src="https://github.com/user-attachments/assets/b3584415-ba86-4ef5-b496-8dfa0fb875ae" />
+<img width="1388" height="871" alt="image" src="https://github.com/user-attachments/assets/192f716a-f643-4492-8ed6-a33848d9d82c" />
 
 ## Multiply numbers
-<img width="1387" height="831" alt="image" src="https://github.com/user-attachments/assets/0e0b3ec2-f238-42ab-ba43-ef9871752bde" />
+<img width="1392" height="823" alt="image" src="https://github.com/user-attachments/assets/840d0f00-b4e3-45db-817e-233e868395bb" />
+
