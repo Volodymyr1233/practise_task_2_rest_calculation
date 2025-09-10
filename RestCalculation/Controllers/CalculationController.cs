@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RestCalculation.Services;
 
 namespace RestCalculation.Controllers
 {
@@ -6,6 +7,12 @@ namespace RestCalculation.Controllers
     [ApiController]
     public class CalculationController : Controller
     {
+        private readonly DatabaseConnection dbConnection;
+
+        public CalculationController(DatabaseConnection dbConnection)
+        {
+            this.dbConnection = dbConnection;
+        }
 
         [HttpPost("add")]
         public async Task<IActionResult> Add([FromBody] CalculationRequest calculationRequest)
@@ -13,7 +20,14 @@ namespace RestCalculation.Controllers
             try
             {
                 int result = await Services.CalculationXMLRequests.AddNumbersXML(calculationRequest.A, calculationRequest.B);
-                return Ok(new {AddResult = result});
+                dbConnection.InsertCalculation(new Services.CalculationRecord()
+                {
+                    first_num = calculationRequest.A,
+                    second_num = calculationRequest.B,
+                    operation = "+",
+                    result = result,
+                });
+                return Ok(new {Result = result});
             }
             catch (Exception ex)
             {
@@ -27,7 +41,14 @@ namespace RestCalculation.Controllers
             try
             {
                 int result = await Services.CalculationXMLRequests.SubtractNumbersXML(calculationRequest.A, calculationRequest.B);
-                return Ok(new { SubtractResult = result });
+                dbConnection.InsertCalculation(new Services.CalculationRecord()
+                {
+                    first_num = calculationRequest.A,
+                    second_num = calculationRequest.B,
+                    operation = "-",
+                    result = result,
+                });
+                return Ok(new { Result = result });
             }
             catch (Exception ex)
             {
@@ -41,7 +62,14 @@ namespace RestCalculation.Controllers
             try
             {
                 int result = await Services.CalculationXMLRequests.MultiplyNumbersXML(calculationRequest.A, calculationRequest.B);
-                return Ok(new { MultiplyResult = result });
+                dbConnection.InsertCalculation(new Services.CalculationRecord()
+                {
+                    first_num = calculationRequest.A,
+                    second_num = calculationRequest.B,
+                    operation = "*",
+                    result = result,
+                });
+                return Ok(new { Result = result });
             }
             catch (Exception ex)
             {
@@ -49,6 +77,19 @@ namespace RestCalculation.Controllers
             }
         }
 
+        [HttpGet("history")]
+        public async Task<IActionResult> GetHistory()
+        {
+            try
+            {
+                var history = dbConnection.GetCalculationHistory();
+                return Ok(history);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
 
         public class CalculationRequest
         {
